@@ -98,6 +98,8 @@ tính năng mới thì nhắc lại quyết định này và hỏi chắc trư�
 - Không dùng Get-Content/Set-Content để sửa file có tiếng Việt (hỏng mã hóa); dùng công cụ Edit/Write.
   File .ps1 có tiếng Việt cần BOM. Commit message tiếng Việt: viết ra file (không BOM) rồi `git commit -F`.
 - Trước khi chạy app: tắt hết tiến trình electron cũ (khóa single-instance).
+- Electron ghim chính xác `44.11.3`: bản mới ra bị Smart App Control chặn `electron.exe` (lỗi
+  `spawn UNKNOWN`). Thiếu `electron.exe` sau npm install → `node node_modules/electron/install.js`.
 - Thử UI tự động: `electron-vite dev --remoteDebuggingPort 9333` + script CDP; hook E2E
   (NEXUS_E2E_PICK, NEXUS_E2E_SAVE_DIR, NEXUS_E2E_PICK_TEMPLATE) chỉ chạy khi chưa đóng gói.
   Xong phải mở lại app bình thường, không còn biến E2E (người dùng hay dùng chung cửa sổ đó).

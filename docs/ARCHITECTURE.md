@@ -161,5 +161,10 @@ AI (`src/main/services/ai/`):
 - Smart App Control chặn các file `.node` chưa có chữ ký và chưa đủ "danh tiếng".
   Bản rolldown đi kèm vite 8.4 bị chặn → ghim `vite` ở `8.3.8`.
   Khi nâng cấp thư viện build, chạy `npx electron-vite build` để kiểm tra ngay.
+- `electron.exe` không có chữ ký số. Bản 44.11.6 (mới ra 5 ngày) bị chặn từ 29/11/2026 dù trước đó
+  chạy được → ghim **chính xác** `electron` ở `44.11.3` (ra lâu hơn, đủ danh tiếng). Không nâng
+  Electron lên bản vừa phát hành; muốn nâng thì chọn bản đã ra vài tuần và chạy thử `npm run dev`.
+- npm 11+ không tự chạy script cài đặt: sau `npm install` mà thiếu `node_modules/electron/dist`,
+  chạy `node node_modules/electron/install.js` để tải `electron.exe`.
 - `better-sqlite3` 13 có sẵn file dựng sẵn dạng Node-API, chạy chung được cho Node và Electron
   → không dùng `electron-builder install-app-deps` (nó cố biên dịch lại và đòi Visual Studio).
